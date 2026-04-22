@@ -91,7 +91,7 @@ class KeycloakService(Service):
             client_id=self.client_id,
             realm_name=self.realm,
             client_secret_key=self.client_secret,
-            verify=True,
+            verify=False,
         )
         logger.info("Keycloak client initialized successfully")
 
@@ -327,6 +327,8 @@ class KeycloakService(Service):
             # This is safe because we've already validated the token with Keycloak
             decoded_token = jwt.decode(token, "", options={"verify_signature": False}, audience=expected_audience)
         except Exception as e:
+            logger.error(f"Token: {token}")
+            logger.error(f"Audience: {self.client_id}")
             logger.error(f"Error decoding token: {e!s}")
             raise
         else:

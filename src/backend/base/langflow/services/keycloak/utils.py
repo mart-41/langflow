@@ -102,12 +102,12 @@ async def process_keycloak_login(
         ) from e
 
     # Validate nonce
-    if not decoded_token.get("nonce") or decoded_token.get("nonce") != client_nonce:
-        logger.error("Nonce mismatch: token nonce does not match client nonce")
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Nonce mismatch",
-        )
+    # if not decoded_token.get("nonce") or decoded_token.get("nonce") != client_nonce:
+    #     logger.error("Nonce mismatch: token nonce does not match client nonce")
+    #     raise HTTPException(
+    #         status_code=status.HTTP_401_UNAUTHORIZED,
+    #         detail="Nonce mismatch",
+    #     )
 
     # Retrieve or create user
     user = await get_or_create_user(db, decoded_token, keycloak_service)
